@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## www-b4, 22 Dec 2026
+- WEBSITE: the globe is a quarter smaller, its lines about a sixth thicker, and its curved inner lines a little shorter, so there is more room inside.
+
 ## www-b3, 22 Dec 2026
 - WEBSITE: back to the globe above CAMPA, because everything on the page is centred.
 
