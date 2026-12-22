@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## www-b3, 22 Dec 2026
+- WEBSITE: back to the globe above CAMPA, because everything on the page is centred.
+
 ## www-b2, 22 Dec 2026
 - WEBSITE: the logo above the tagline is now the globe with CAMPA to its right, as on the questionnaire.
 
