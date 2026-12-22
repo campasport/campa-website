@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## www-b5, 22 Dec 2026
+- WEBSITE: the new globe on the tab icon, home screen icon and link preview card.
+
 ## www-b4, 22 Dec 2026
 - WEBSITE: the globe is a quarter smaller, its lines about a sixth thicker, and its curved inner lines a little shorter, so there is more room inside.
 
