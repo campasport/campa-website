@@ -1,0 +1,6 @@
+# Changelog
+
+## Unreleased
+
+## www-b1, 22 Dec 2026
+- WEBSITE: holding page for campasport.com.au. Huddle photo, Campa logo above "Sport is better shared", Open the app to app.campasport.com.au, and a QR code for people on a computer.
