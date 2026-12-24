@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## www-b7, 24 Dec 2026
+- WEBSITE: sharper huddle photo on computers (a 2x upscale), phones keep the lighter file.
+- WEBSITE: "More sports and places coming soon" instead of "coming in 2027".
+
 ## www-b6, 24 Dec 2026
 - WEBSITE: the globe sits over the middle of the M in CAMPA, not the middle of the whole word.
 

@@ -15,7 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="/assets/img/splash.webp" type="image/webp">
+<link rel="preload" as="image" href="/assets/img/splash.webp" type="image/webp" media="(max-width:700px)">
+<link rel="preload" as="image" href="/assets/img/splash-2x.jpg" media="(min-width:701px)">
 <link rel="preload" as="font" href="/assets/fonts/mona-sans.woff2" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Mona Sans";src:url(/assets/fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
@@ -36,6 +37,7 @@ body{font:400 17px/1.55 Inter,system-ui,sans-serif;color:var(--g800);-webkit-fon
 body{background:var(--g800);color:#fff}
 .pg{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .bg{position:absolute;inset:0;background:url(/assets/img/splash.webp) 50% 50%/cover}
+@media(min-width:701px){.bg{background-image:url(/assets/img/splash-2x.jpg)}}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 48%,rgba(14,50,43,.55),rgba(14,50,43,.35)),linear-gradient(transparent 60%,rgba(14,50,43,.85))}
 header,main,footer{position:relative;z-index:1}
 header{padding:28px 40px}header .logo{color:#fff}
@@ -65,5 +67,5 @@ main{padding-top:48px}
 <p class="lede">Campa is the easy way to find a game, join a group and pay before you play.</p></div>
 <div class="cta"><a class="btn" href="https://app.campasport.com.au">Open the app</a>
 <div class="qr"><img src="/assets/img/qr-app.svg" alt="QR code that opens app.campasport.com.au" width="104" height="104"><p>On a computer? Scan with your phone's camera to open Campa.</p></div>
-<p class="note">More sports and places coming in 2027.</p></div></main>
+<p class="note">More sports and places coming soon.</p></div></main>
 <footer><span class="foot">© 2026 Campa</span></footer></div></body></html>
