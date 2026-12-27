@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## www-b8, 27 Dec 2026
+- WEBSITE: on phones the logo, headline and body text sit in the open sky inside the ring of faces, with the body text in three shorter lines, so less of the faces is covered.
+- WEBSITE: on computers the QR code card comes before Open the app, and short laptop screens fit without scrolling.
+
 ## www-b7, 24 Dec 2026
 - WEBSITE: sharper huddle photo on computers (a 2x upscale), phones keep the lighter file.
 - WEBSITE: "More sports and places coming soon" instead of "coming in 2027".
