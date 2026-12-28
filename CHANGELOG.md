@@ -1,5 +1,10 @@
 # Changelog
 
+## www-b14, 29 Dec 2026
+
+- WEBSITE/TRIAL: www.playcampa.com/instructions asks one question at a time (design E). Phones open on their own steps: iPhone asks which Safari bar you see (A to D), Android asks where the address bar is, then one step per screen with the tap ringed, Done, next and Choose again. Computers ask which phone first and keep the QR code and ticked steps on the right. Chrome on iPhone and Samsung Internet get worded steps; links opened inside Instagram or Facebook are told to open Safari or Chrome first.
+- New video (69.5 s) and two-page guide and PDF (design D): every bar as a lettered choice with OR between them, behind Not sure? Show all the steps and Watch the video.
+
 ## Unreleased
 
 ## www-b13, 29 Dec 2026
