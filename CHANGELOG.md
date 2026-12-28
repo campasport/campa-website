@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b19, 29 Dec 2026
+
+- WEBSITE/TRIAL: instructions step 1 is one card (Joseph 29 Dec): Open Campa in Safari or Chrome with the button, then "Then do the next steps there, not on this page" with a picture of the address bar showing app.playcampa.com, outlined. The Open button has its own row so it never wraps on small phones.
+
 ## www-b18, 29 Dec 2026
 
 - WEBSITE/TRIAL: instructions say clearly to do the steps on the Campa page (Joseph 29 Dec): an apricot box under step 1, "Do the next steps on the Campa page, not this one", check the address says app.playcampa.com. If someone adds the instructions page to their home screen by mistake, opening it goes straight to app.playcampa.com.
