@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b20, 29 Dec 2026
+
+- WEBSITE/TRIAL: instructions View More ring moved down and sized to go around the button, so it no longer covers the down arrow (Joseph 29 Dec).
+
 ## www-b19, 29 Dec 2026
 
 - WEBSITE/TRIAL: instructions step 1 is one card (Joseph 29 Dec): Open Campa in Safari or Chrome with the button, then "Then do the next steps there, not on this page" with a picture of the address bar showing app.playcampa.com, outlined. The Open button has its own row so it never wraps on small phones.
