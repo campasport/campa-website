@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b16, 29 Dec 2026
+
+- WEBSITE/TRIAL: instructions numbered as one list (Joseph 29 Dec). Step 1 is one card: Open Campa in Safari (or Chrome), your internet app, with the icon and the button. Step 2 is picking your bar. Your steps go on from 3.
+
 ## www-b15, 29 Dec 2026
 
 - WEBSITE/TRIAL: www.playcampa.com/instructions is one page (option D, Joseph 29 Dec). Phones start with Open Campa in Safari (or Chrome), which opens app.playcampa.com in a new tab, then a Safari or Chrome icon with "your internet app", then the bars. Tapping your bar shows your steps underneath as cards with pictures and rings, ticked as you tap them, and Watch your steps plays a short clip of only your bar's steps (cut from the approved video). Change brings the bars back. Computers ask which phone first and keep the QR code beside it.
