@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## www-b10, 28 Dec 2026
+- WEBSITE: "More sports and places coming soon." taken off, on phones and computers.
+
 ## www-b9, 28 Dec 2026
 - WEBSITE: the site moves to www.playcampa.com, to match the social handles. Open the app and the QR code go to app.playcampa.com, and old campasport.com.au links forward to the same page on the new address.
 
