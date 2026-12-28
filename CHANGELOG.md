@@ -1,5 +1,11 @@
 # Changelog
 
+## www-b23, 29 Dec 2026
+
+- WEBSITE/TRIAL: instructions page redesigned to be cleaner (Joseph 29 Dec): horizontal Campa logo top left; step 1 one line with the Safari or Chrome icon in front of Open; full-width Open button; soft apricot callout with the address bar picture; thin lines and soft shadows; steps 3 onwards as one list with pictures under the words on phones; shorter hints.
+- Bar pictures cropped tight and run the full width of each choice, so they're bigger.
+- Android skips the address bar question: step 2 is Tap the three dots, top right or bottom right.
+
 ## www-b22, 29 Dec 2026
 
 - WEBSITE/TRIAL: the apricot outline in step 1 now traces the address pill evenly on both the Safari and Chrome pictures (Joseph 29 Dec: it was lopsided).
