@@ -65,6 +65,7 @@ h2{font-family:"Mona Sans";font-weight:800;font-stretch:90%;letter-spacing:-.015
 .card .im{flex:none;width:46%;position:relative}.card .im img{display:block;width:100%;border-radius:8px;border:1px solid var(--line)}
 .ring{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border:3px solid var(--ap);border-radius:50%;pointer-events:none}
 .tip{font-size:13px;color:var(--t2);margin:2px 0 14px}
+.warn{border:2px solid var(--ap);background:#FFF6EC;border-radius:14px;padding:12px 14px;margin:0 0 22px;font-size:14.5px;line-height:1.45}.warn b{display:block;font-size:15.5px;margin-bottom:2px}.warn .addr{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-weight:600;margin-top:6px}
 .note{background:var(--side);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--t2);margin:0 0 12px}.note b{color:var(--g)}
 .more{font-size:14px;color:var(--t2);text-align:center;margin:22px 0 4px}
 .side{display:none}
@@ -98,6 +99,7 @@ h2{font-family:"Mona Sans";font-weight:800;font-stretch:90%;letter-spacing:-.015
 <div class="sheet" id="gsheet" role="dialog" aria-modal="true" aria-label="Guide"><div class="bar"><b>Guide</b><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="body"><img src="/assets/install/guide-1.jpg" alt="Add Campa to your home screen on iPhone, step by step" loading="lazy"><img src="/assets/install/guide-2.jpg" alt="Add Campa to your home screen on Android, step by step" loading="lazy"><a class="dl" href="/assets/install/campa-home-screen.pdf">Save the guide as a PDF</a></div></div>
 <script>
 {
+if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){location.replace("https://app.playcampa.com")}
 const $=i=>document.getElementById(i), ua=navigator.userAgent, S="/assets/install/steps/", CL="/assets/install/clips/";
 const touchMac=/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
 const iPhone=/iPhone|iPod/.test(ua), iPad=/iPad/.test(ua)||touchMac, android=/Android/.test(ua);
@@ -138,17 +140,19 @@ function render(){
  if(!ph){h+=`<h2>Which phone do you have?</h2><p class="sub">Then we'll show the steps for it.</p><div class="opts two"><button class="opt big" data-phone="iphone"><span class="l">A</span>${phoneIcon}<b>iPhone</b><span class="s">in Safari</span></button><button class="opt big" data-phone="android"><span class="l">B</span>${phoneIcon}<b>Android</b><span class="s">in Chrome</span></button></div>${more}`;$("screen").innerHTML=h;return}
  const first=computer
   ?`<div class="first"><span class="n">1</span><span><b>Open Campa in ${browser} on your ${isA?"phone":"iPhone"}</b><span class="h">Point your phone's camera at the code on the right and tap the link. It opens app.playcampa.com in ${browser}, your internet app.</span></span><span class="ic">${icon}</span></div>`
-  :`<div class="first"><span class="n">1</span><span style="flex:1"><b>Open Campa in ${browser}, your internet app</b><span class="h">It opens in a new tab, so these steps stay open in this one.</span><a class="go" href="https://app.playcampa.com" target="_blank" rel="noopener">Open app.playcampa.com</a></span><span class="ic">${icon}</span></div>`;
+  :`<div class="first"><span class="n">1</span><span style="flex:1"><b>Open Campa in ${browser}, your internet app</b><span class="h">Tap the button. Campa opens in a new tab.</span><a class="go" href="https://app.playcampa.com" target="_blank" rel="noopener">Open app.playcampa.com</a></span><span class="ic">${icon}</span></div>`;
  h+=`<div class="picked"><span class="ic" style="flex:none;width:26px;height:26px;display:flex;align-items:center;justify-content:center">${phoneIcon}</span><b>${{iphone:"iPhone, in Safari",android:"Android, in Chrome",chromeIOS:"iPhone, in Chrome",samsung:"Android, in Samsung Internet"}[ph]}</b><button class="link" data-phone="">Change</button></div>`;
  h+=first;
+ h+=computer?`<div class="warn"><b>Do the next steps on the Campa page</b>Check the address at the bottom of your ${browser} says:<br><span class="addr">app.playcampa.com</span></div>`
+  :`<div class="warn"><b>Do the next steps on the Campa page, not this one</b>Check the address at the bottom of your screen says <span class="addr">app.playcampa.com</span><br>If you do them here, your home screen gets these instructions instead of Campa. Come back to this tab any time to see the steps.</div>`;
  const ch=ph==="iphone"?bars:ph==="android"?aBars:null;
- if(!ch){h+=`<p class="tip">Then these steps, in ${browser}. Tap each one when you've done it.</p>`+cards(words[ph],2)+more;$("screen").innerHTML=h;return}
+ if(!ch){h+=`<p class="tip">Then these steps, on the Campa page in ${browser}. Tap each one here when you've done it.</p>`+cards(words[ph],2)+more;$("screen").innerHTML=h;return}
  const b=ch[st.bar], q=ph==="iphone"?"Which one looks like your Safari bar?":"Where's your address bar?";
  if(!b){h+=`<div class="sh"><span class="n">2</span><h2>${q}</h2></div><p class="sub indent">Look at the bottom of your screen${ph==="iphone"?"":", or the top"}. Tap the one you see, and the next steps show underneath.</p><div class="opts bars">${Object.entries(ch).map(([l,o])=>choose(l,o)).join("")}</div>${more}`;$("screen").innerHTML=h;return}
  const list=ph==="iphone"?[b.first,...(b.share?[iShare]:[]),...iTail]:[b.first,...aTail];
  h+=`<div class="sh"><span class="n">2</span><h2>${ph==="iphone"?"Your Safari bar":"Your address bar"}</h2></div><div class="picked" id="picked"><span class="l">${st.bar}</span><b>${esc(b.c)}</b><button class="link" data-change>Change</button></div>`;
  h+=st.play?`<div class="clip"><video id="cv" src="${CL+b.clip}" playsinline autoplay muted controls loop></video></div><p class="more" style="margin:-4px 0 14px"><button class="link" data-stop>Hide the video</button></p>`:`<button class="watch" data-play><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg>Watch the next steps (${b.len} seconds)</button>`;
- h+=`<p class="tip">Then these steps. Tap each one when you've done it.</p>`+cards(list,3)+more;
+ h+=`<p class="tip">Then these steps, on the Campa page. Tap each one here when you've done it.</p>`+cards(list,3)+more;
  $("screen").innerHTML=h;
 }
 function set(n,push){st=Object.assign({},st,n);render();if(push)history.pushState({st},"")}
