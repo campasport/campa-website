@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b22, 29 Dec 2026
+
+- WEBSITE/TRIAL: the apricot outline in step 1 now traces the address pill evenly on both the Safari and Chrome pictures (Joseph 29 Dec: it was lopsided).
+
 ## www-b21, 29 Dec 2026
 
 - WEBSITE/TRIAL: instructions without the video (Joseph 29 Dec: "Video is not even needed with such simple steps"). Watch the next steps and Watch the full video are gone; Not sure? Show all the steps (the picture guide) stays. The video files stay on the site, unused.
