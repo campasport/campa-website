@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## www-b11, 28 Dec 2026
+- WEBSITE: new page www.playcampa.com/instructions: Watch the video and See the guide open on the spot and close back to the two choices, plus Open the app. Stand-in video and guide for now.
+
 ## www-b10, 28 Dec 2026
 - WEBSITE: "More sports and places coming soon." taken off, on phones and computers.
 
