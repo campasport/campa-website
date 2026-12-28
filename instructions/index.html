@@ -1,13 +1,13 @@
 <!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Add Campa to your home screen</title>
 <meta name="description" content="How to put Campa on your iPhone or Android home screen. No download needed.">
-<meta name="theme-color" content="#0E322B">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://www.playcampa.com/instructions/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Campa">
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="Add Campa to your home screen">
-<meta property="og:description" content="A short video and a one-page guide, for iPhone and Android.">
+<meta property="og:description" content="The steps for your phone, one at a time, for iPhone and Android.">
 <meta property="og:url" content="https://www.playcampa.com/instructions/">
 <meta property="og:image" content="https://www.playcampa.com/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,72 +19,188 @@
 <style>
 @font-face{font-family:"Mona Sans";src:url(/assets/fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-medium.woff) format("woff");font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-semibold.woff) format("woff");font-weight:600;font-display:swap}
-:root{--g100:#C0F7EA;--g700:#19453D;--g800:#0E322B;--g900:#021E19}
-*{box-sizing:border-box}html,body{margin:0}
-body{font:400 17px/1.55 Inter,system-ui,sans-serif;background:var(--g800);color:#fff;-webkit-font-smoothing:antialiased}
+:root{--g:#0E322B;--g7:#19453D;--g1:#C0F7EA;--gl:#EAFBF6;--line:#E1E5E3;--t2:#5D605D;--ap:#FB9E3C;--side:#F6F8F7}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{font:400 16px/1.5 Inter,system-ui,sans-serif;background:#fff;color:var(--g);-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden}
-main{max-width:440px;margin:0 auto;padding:32px 20px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:100vh;min-height:100svh}
-.mark{width:96px;height:auto;color:#fff;margin-bottom:24px}
-h1{font-family:"Mona Sans";font-weight:800;font-stretch:82%;letter-spacing:-.035em;line-height:1;font-size:36px;margin:0}
-.lede{color:rgba(255,255,255,.8);margin:12px 0 28px}
-.choices{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.choice{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--g700);text-align:left;-webkit-tap-highlight-color:transparent}
-.choice:focus-visible{outline:2px solid var(--g100);outline-offset:3px}
-.choice .pic{aspect-ratio:4/5;background:#021E19 center/cover no-repeat;position:relative}
-.choice .pic.vid::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%230E322B'/%3E%3C/svg%3E") 55% 50%/26px no-repeat}
-.choice .pic.doc{background-position:top center}
-.choice b{display:block;font:600 16px/1.25 Inter;padding:12px 14px 2px}
-.choice span{display:block;font-size:13px;color:rgba(255,255,255,.7);padding:0 14px 14px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:999px;font:600 16px/1 Inter;text-decoration:none;background:#fff;color:var(--g800);margin-top:24px}
-footer{margin-top:auto;padding-top:28px;font-size:13px;color:rgba(255,255,255,.6)}
-.sheet{position:fixed;inset:0;z-index:10;background:var(--g900);display:none;flex-direction:column}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.flow{flex:1;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 20px 0}
+.mark{width:58px;height:auto;color:var(--g);display:block;margin:4px auto 16px}
+.prog{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--g7);border-radius:3px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--t2);margin:10px 0 18px;min-height:24px}
+.back{all:unset;cursor:pointer;color:var(--g);font-weight:500;padding:4px 8px 4px 0}
+.back[hidden]{display:block;visibility:hidden}
+h1{font-family:"Mona Sans";font-weight:800;font-stretch:90%;letter-spacing:-.02em;line-height:1.08;font-size:30px;margin:0 0 8px}
+.sub{color:var(--t2);margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:16px;padding:12px;background:#fff;-webkit-tap-highlight-color:transparent}
+.opt:hover,.opt:focus-visible{border-color:var(--g7);background:var(--gl)}
+.opt .l{flex:none;width:26px;height:26px;border:2px solid var(--g);border-radius:7px;font:700 13px/22px Inter;text-align:center}
+.opt .c{flex:1}.opt b{display:block;font-weight:600;line-height:1.3}.opt span{display:block;font-size:13px;color:var(--t2)}
+.opt img{display:block;width:100%;margin-top:8px;border-radius:10px;border:1px solid var(--line)}
+.opt .row{display:flex;gap:10px;align-items:center;margin-top:8px}.opt .row img{margin:0;flex:1}.opt .row svg{flex:none;width:22px;height:38px}
+.opt.big{flex-direction:column;align-items:center;text-align:center;padding:18px 12px;position:relative}
+.opt.big .l{position:absolute;left:12px;top:12px}.opt.big svg{width:34px;height:34px;margin:4px 0 6px}
+.opt.big b{font-size:19px}
+.two{grid-template-columns:1fr 1fr}
+.pic{position:relative;border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 12px}
+.pic img{display:block;width:100%;border-radius:13px}
+.ring{position:absolute;width:46px;height:46px;transform:translate(-50%,-50%);border:4px solid var(--ap);border-radius:50%;pointer-events:none}
+.gap{font-size:12px;color:var(--t2);text-align:center;padding:4px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.note{background:var(--side);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--t2);margin:0 0 12px}
+.note b{color:var(--g)}
+.link{all:unset;cursor:pointer;color:var(--g7);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.foot{margin-top:auto;padding:16px 0 max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;align-items:center}
+.foot.stick{position:sticky;bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff 22%)}
+.btn{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:999px;background:var(--g);color:#fff;font:600 16px/1 Inter;text-align:center}
+.btn.out{background:#fff;color:var(--g);border:2px solid var(--g);box-sizing:border-box}
+.small{font-size:14px;color:var(--t2);text-align:center}
+.side{display:none}
+@media(min-width:900px){
+ .wrap{max-width:1120px;flex-direction:row;gap:0}
+ .flow{padding:36px 56px 0}
+ h1{font-size:42px}
+ .opts.bars{grid-template-columns:1fr 1fr}
+ .pic{max-width:620px}
+ .foot{position:static;flex-direction:row;justify-content:flex-start;background:none;padding:24px 0 40px}
+ .foot .btn{width:auto;padding:0 32px}
+ .side{display:block;flex:none;width:320px;background:var(--side);padding:36px 28px}
+ .qr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+ .qr img{width:150px;height:150px;display:block;margin:0 auto 10px}
+ .qr b{display:block;font-size:17px}.qr span{display:block;font-size:13px;color:var(--t2);margin-top:4px}
+ .steps{list-style:none;margin:24px 0 0;padding:0}
+ .steps h2{font:600 12px/1 Inter;letter-spacing:.06em;color:var(--t2);margin:0 0 12px;text-transform:uppercase}
+ .steps li{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px;color:var(--t2)}
+ .steps li i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);font:600 11px/19px Inter;text-align:center;font-style:normal;color:var(--t2)}
+ .steps li.now{color:var(--g);font-weight:600}.steps li.now i{background:var(--g);border-color:var(--g);color:#fff}
+ .steps li.done i{background:var(--g1);border-color:var(--g1);color:var(--g)}
+}
+.sheet{position:fixed;inset:0;z-index:10;background:#021E19;color:#fff;display:none;flex-direction:column}
 .sheet.open{display:flex}
-.bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 16px 12px}
-.bar b{font:600 16px/1 Inter}
+.sheet .bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 16px 12px}
+.sheet .bar b{font:600 16px/1 Inter}
 .close{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
 .close svg{width:18px;height:18px}
-.body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;padding:0 16px max(16px,env(safe-area-inset-bottom))}
+.sheet .body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;padding:0 16px max(16px,env(safe-area-inset-bottom))}
 #vsheet .body{justify-content:center}
 #vsheet video{width:100%;max-width:420px;max-height:100%;aspect-ratio:9/16;border-radius:16px;background:#000}
 #gsheet img{width:100%;max-width:640px;border-radius:12px;display:block;margin-bottom:12px;background:#fff}
 .dl{font-size:14px;color:rgba(255,255,255,.75);margin:4px 0 8px}
-.desk{display:none;width:100%;background:#fff;color:var(--g800);border-radius:20px;padding:20px;gap:18px;align-items:center;text-align:left;margin:0 0 22px}
-.desk img{width:132px;height:132px;flex:none}
-.desk b{display:block;font:700 19px/1.25 Inter;margin-bottom:4px}
-.desk span{display:block;font-size:15px;color:#3d5a52}
-.or{display:none;font-size:14px;color:rgba(255,255,255,.7);margin:0 0 12px}
-body.computer .desk{display:flex}body.computer .or{display:block}
-@media(min-width:900px){main{max-width:560px}}
-</style></head><body><main>
-<svg class="mark" role="img" aria-label="Campa" viewBox="724 152.25 474.5 297.75"><g transform="translate(882.257 150.857) scale(0.42097)"><g fill="none" stroke="currentColor" stroke-width="18.67" stroke-linecap="butt"><circle cx="200" cy="200" r="180" transform="rotate(-90 200 200)"/><line x1="200" y1="20" x2="200" y2="380"/><line x1="20" y1="200" x2="380" y2="200"/><path d="M67.354,141.844 A160,104 0 0 1 332.646,141.844"/><path d="M332.646,258.156 A160,104 0 0 1 67.354,258.156"/><path d="M141.844,332.646 A104,160 0 0 1 141.844,67.354"/><path d="M258.156,67.354 A104,160 0 0 1 258.156,332.646"/></g></g><g fill="currentColor"><path fill-rule="evenodd" d="M798.53 391.28C796.64 379.57 787.41 369.64 769.66 369.64C749.67 369.64 737.01 381.11 737.01 404.18C737.01 420.15 745.65 436.59 768.95 436.59C783.74 436.59 794.98 429.49 798.53 413.05L811.07 413.05C809.06 431.74 792.97 447.47 768.84 447.47C747.54 447.47 724.47 435.76 724.47 402.88C724.47 378.27 739.85 358.75 768.72 358.75C785.63 358.75 808.94 365.97 811.07 391.28L798.53 391.28Z"/><path fill-rule="evenodd" d="M860.75 372.47L844.90 409.86L876.96 409.86L860.75 372.47M881.57 420.74L840.16 420.74L829.40 445.35L815.91 445.35L854.12 360.88L868.44 360.88L906.65 445.35L892.33 445.35L881.57 420.74Z"/><path fill-rule="evenodd" d="M1000.22 360.88L1017.61 360.88L1017.61 445.35L1005.07 445.35L1005.07 375.31L1004.83 375.31L971.94 445.35L960.82 445.35L928.06 376.73L927.82 376.73L927.82 445.35L915.28 445.35L915.28 360.88L932.91 360.88L966.38 430.91L1000.22 360.88Z"/><path fill-rule="evenodd" d="M1079.00 400.63C1091.42 400.63 1095.56 393.89 1095.56 385.37C1095.56 377.33 1090.83 371.77 1081.25 371.77L1048.83 371.77L1048.83 400.63L1079.00 400.63M1036.29 360.88L1079.83 360.88C1098.40 360.88 1108.10 369.40 1108.10 385.13C1108.10 400.98 1098.40 411.51 1080.65 411.51L1048.83 411.51L1048.83 445.35L1036.29 445.35L1036.29 360.88Z"/><path fill-rule="evenodd" d="M1152.10 372.47L1136.25 409.86L1168.31 409.86L1152.10 372.47M1172.92 420.74L1131.52 420.74L1120.75 445.35L1107.27 445.35L1145.48 360.88L1159.79 360.88L1198.00 445.35L1183.69 445.35L1172.92 420.74Z"/></g></svg>
-<h1>Add Campa to your home screen</h1>
-<p class="lede">No download needed. It opens like an app. Pick whichever suits you, for iPhone or Android.</p>
-<div class="desk"><img src="/assets/qr-instructions.svg" alt="QR code that opens this page on your phone"><div><b>Open this page on your phone</b><span>Point your phone's camera at the code and tap the link. You'll get the steps for your phone.</span></div></div>
-<p class="or">Or watch here: the steps for every phone</p>
-<div class="choices">
-<button class="choice" data-open="vsheet"><div class="pic vid" style="background-image:url(/assets/install/cover.jpg)"></div><b>Watch the video</b><span>Under a minute</span></button>
-<button class="choice" data-open="gsheet"><div class="pic doc" style="background-image:url(/assets/install/guide-1.jpg)"></div><b>See the guide</b><span>Step by step, with pictures</span></button>
-</div>
-<a class="btn" href="https://app.playcampa.com">Open the app</a>
-<footer>© 2026 Campa</footer>
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style></head><body>
+<div class="wrap"><main class="flow"><svg class="mark" role="img" aria-label="Campa" viewBox="724 152.25 474.5 297.75"><g transform="translate(882.257 150.857) scale(0.42097)"><g fill="none" stroke="currentColor" stroke-width="18.67" stroke-linecap="butt"><circle cx="200" cy="200" r="180" transform="rotate(-90 200 200)"/><line x1="200" y1="20" x2="200" y2="380"/><line x1="20" y1="200" x2="380" y2="200"/><path d="M67.354,141.844 A160,104 0 0 1 332.646,141.844"/><path d="M332.646,258.156 A160,104 0 0 1 67.354,258.156"/><path d="M141.844,332.646 A104,160 0 0 1 141.844,67.354"/><path d="M258.156,67.354 A104,160 0 0 1 258.156,332.646"/></g></g><g fill="currentColor"><path fill-rule="evenodd" d="M798.53 391.28C796.64 379.57 787.41 369.64 769.66 369.64C749.67 369.64 737.01 381.11 737.01 404.18C737.01 420.15 745.65 436.59 768.95 436.59C783.74 436.59 794.98 429.49 798.53 413.05L811.07 413.05C809.06 431.74 792.97 447.47 768.84 447.47C747.54 447.47 724.47 435.76 724.47 402.88C724.47 378.27 739.85 358.75 768.72 358.75C785.63 358.75 808.94 365.97 811.07 391.28L798.53 391.28Z"/><path fill-rule="evenodd" d="M860.75 372.47L844.90 409.86L876.96 409.86L860.75 372.47M881.57 420.74L840.16 420.74L829.40 445.35L815.91 445.35L854.12 360.88L868.44 360.88L906.65 445.35L892.33 445.35L881.57 420.74Z"/><path fill-rule="evenodd" d="M1000.22 360.88L1017.61 360.88L1017.61 445.35L1005.07 445.35L1005.07 375.31L1004.83 375.31L971.94 445.35L960.82 445.35L928.06 376.73L927.82 376.73L927.82 445.35L915.28 445.35L915.28 360.88L932.91 360.88L966.38 430.91L1000.22 360.88Z"/><path fill-rule="evenodd" d="M1079.00 400.63C1091.42 400.63 1095.56 393.89 1095.56 385.37C1095.56 377.33 1090.83 371.77 1081.25 371.77L1048.83 371.77L1048.83 400.63L1079.00 400.63M1036.29 360.88L1079.83 360.88C1098.40 360.88 1108.10 369.40 1108.10 385.13C1108.10 400.98 1098.40 411.51 1080.65 411.51L1048.83 411.51L1048.83 445.35L1036.29 445.35L1036.29 360.88Z"/><path fill-rule="evenodd" d="M1152.10 372.47L1136.25 409.86L1168.31 409.86L1152.10 372.47M1172.92 420.74L1131.52 420.74L1120.75 445.35L1107.27 445.35L1145.48 360.88L1159.79 360.88L1198.00 445.35L1183.69 445.35L1172.92 420.74Z"/></g></svg>
+<div class="prog"><i id="pf" style="width:0"></i></div>
+<div class="meta"><button class="back" id="back" hidden>‹ Back</button><span id="count"></span></div>
+<div id="screen" aria-live="polite"></div>
 </main>
+<aside class="side" id="side"><div class="qr"><img src="/assets/install/steps/qr-app.svg" alt="QR code that opens app.playcampa.com"><b>Open Campa on your phone</b><span>Point your phone's camera here and tap the link. It opens app.playcampa.com.</span></div>
+<div class="steps"><h2>Your steps</h2><ol id="list" style="list-style:none;margin:0;padding:0"></ol></div></aside></div>
 <div class="sheet" id="vsheet" role="dialog" aria-modal="true" aria-label="Video"><div class="bar"><b>Video</b><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="body"><video controls playsinline preload="none" poster="/assets/install/cover.jpg"><source src="/assets/install/campa-home-screen.mp4" type="video/mp4"></video></div></div>
 <div class="sheet" id="gsheet" role="dialog" aria-modal="true" aria-label="Guide"><div class="bar"><b>Guide</b><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="body"><img src="/assets/install/guide-1.jpg" alt="Add Campa to your home screen, step by step for iPhone and Android" loading="lazy"><a class="dl" href="/assets/install/campa-home-screen.pdf">Save the guide as a PDF</a></div></div>
 <script>
-{const u=navigator.userAgent;const phone=/iPhone|iPod|iPad|Android/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if(!phone)document.body.classList.add("computer");}
-
-(function(){
-  var open=null;
-  function show(id,push){var el=document.getElementById(id);if(!el)return;el.classList.add("open");document.body.classList.add("locked");open=el;
-    var v=el.querySelector("video");if(v){try{v.play()}catch(e){}}
-    if(push)history.pushState({sheet:id},"");}
-  function hide(){if(!open)return;var v=open.querySelector("video");if(v)v.pause();open.classList.remove("open");document.body.classList.remove("locked");open=null;}
-  document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-open"),true)})});
-  document.querySelectorAll(".sheet .close").forEach(function(b){b.addEventListener("click",function(){history.state&&history.state.sheet?history.back():hide()})});
-  window.addEventListener("popstate",hide);
-  var h={"#video":"vsheet","#guide":"gsheet"}[location.hash];if(h){show(h,false)}
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&open){history.state&&history.state.sheet?history.back():hide()}});
-})();
+{
+const $=i=>document.getElementById(i), ua=navigator.userAgent, S="/assets/install/steps/";
+const touchMac=/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
+const iPhone=/iPhone|iPod/.test(ua), iPad=/iPad/.test(ua)||touchMac, android=/Android/.test(ua);
+const inApp=/Instagram|FBAN|FBAV|FB_IAB|Messenger|BytedanceWebview|musical_ly|LinkedInApp|Snapchat| Line\//.test(ua);
+const samsung=/SamsungBrowser/.test(ua), chromeIOS=/CriOS/.test(ua), otherIOS=/FxiOS|EdgiOS|OPiOS/.test(ua);
+const computer=!(iPhone||iPad||android);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pic=(src,x,y,alt)=>`<div class="pic"><img src="${S+src}" alt="${esc(alt||"")}">${x!=null?`<span class="ring" style="left:${x}%;top:${y}%"></span>`:""}</div>`;
+const phoneIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>';
+// Steps after the first tap
+const iShare={k:"Tap Share",t:"Tap Share",b:"In the menu that opened.",p:pic("i-menu.jpg",16.4,56.2,"Share in the Safari menu")};
+const iTail=[
+ {k:"Tap View More",t:"Tap View More",b:"The down arrow at the bottom right of the list that opened. Add to Home Screen is hidden until you tap it.",p:pic("i-vm.jpg",82.7,27,"View More in the share sheet")},
+ {k:"Tap Add to Home Screen",t:"Tap Add to Home Screen",b:"In the longer list. Scroll down a little if you can't see it.",p:pic("i-ahs.jpg",9.8,51.4,"Add to Home Screen")},
+ {k:"Tap Add",t:"Tap Add",b:"Top right. Leave Open as Web App switched on.",p:pic("i-add.jpg",88.1,18,"The Add button")},
+ {k:"Done",done:1,t:"Done! Campa is on your home screen",b:"Tap the Campa icon to open it. It opens like an app, full screen.",p:pic("i-home.jpg",null,null,"Campa on the home screen")}];
+const bars={
+ A:{c:"Lines icon on the left",s:"Newest iPhones (iOS 27)",img:"b1.jpg",first:{k:"First tap",t:"Tap the lines icon next to the address",b:"At the bottom of your screen. A menu opens: tap Share in it next.",p:pic("b1.jpg",28.6,42.6,"Safari bar with the lines icon")},share:1},
+ B:{c:"Three dots on the right",s:"iOS 26",img:"j26.jpg",first:{k:"First tap",t:"Tap the three dots on the right",b:"At the bottom right of your screen. A menu opens: tap Share in it next.",p:pic("j26.jpg",86.7,42.1,"Safari bar with three dots")},share:1},
+ C:{c:"Share right in the bar",s:"Older iPhones too",img:"b3.jpg",first:{k:"First tap",t:"Tap Share",b:"In the row of buttons at the bottom of your screen.",p:pic("b3.jpg",48.6,70.75,"Safari bar with Share")}},
+ D:{c:"Address at the top, buttons at the bottom",s:"",img:"b4top.jpg",img2:"b4bot.jpg",first:{k:"First tap",t:"Tap Share at the bottom",b:"Your address is at the top. Share is in the row of buttons at the bottom.",p:`<div class="pic"><img src="${S}b4top.jpg" alt="Address bar at the top"><div class="gap">the page</div><div style="position:relative"><img src="${S}b4bot.jpg" alt="Buttons at the bottom"><span class="ring" style="left:48.6%;top:48.9%"></span></div></div>`}}};
+const aBars={
+ A:{c:"At the top",s:"The three dots are at the top right. Most phones.",img:"b5.jpg",pos:"top",first:{k:"First tap",t:"Tap the three dots at the top right",b:"If Chrome needs an update, the dots show as a red arrow. Tap it: it opens the same menu.",p:pic("b5.jpg",94.2,47.5,"Chrome with the address bar at the top")}},
+ B:{c:"At the bottom",s:"The three dots are at the bottom right.",img:"b6.jpg",pos:"bottom",first:{k:"First tap",t:"Tap the three dots at the bottom right",b:"If Chrome needs an update, the dots show as a red arrow. Tap it: it opens the same menu.",p:pic("b6.jpg",94.2,51.8,"Chrome with the address bar at the bottom")}}};
+const aTail=[
+ {k:"Tap Add to Home screen",t:"Tap Add to Home screen",b:"Some phones say Install app instead.",p:pic("a-ahs.jpg",10.7,48.8,"Add to Home screen in the Chrome menu")},
+ {k:"Tap Install",t:"Tap Install",b:"If your phone then asks, tap Add to home screen.",p:pic("a-inst.jpg",83.7,79.7,"The Install button")},
+ {k:"Done",done:1,t:"Done! Campa is on your home screen",b:"Tap the Campa icon to open it. It opens like an app, full screen."}];
+const textSteps={
+ chromeIOS:[{k:"Tap Share",t:"Tap Share",b:"The square with an arrow, at the right of the address bar."},{k:"Tap Add to Home Screen",t:"Tap Add to Home Screen",b:"Scroll down the list if you can't see it."},{k:"Tap Add",t:"Tap Add",b:"Top right."},iTail[3]],
+ samsung:[{k:"Tap the menu",t:"Tap the menu",b:"The three lines at the bottom right."},{k:"Tap Add page to",t:"Tap Add page to",b:""},{k:"Tap Home screen",t:"Tap Home screen",b:"Then Add if it asks."},aTail[2]]};
+// Build the list of screens for a path
+let path=[], i=0, pick={};
+function iphone(){return [{k:"Your bar",q:"bar"}]}
+function build(){
+ const p=[];
+ if(pick.inapp)p.push({k:"Open in your browser",q:"inapp"});
+ if(computer||iPad)p.push({k:"Your phone",q:"phone"});
+ const ph=pick.phone;
+ if(ph==="iphone"){p.push({k:"Your bar",q:"bar"});const b=bars[pick.bar];if(b){p.push(b.first);if(b.share)p.push(iShare);p.push(...iTail)}else p.push({k:"First tap",ph:1},{k:"Tap Share",ph:1},...iTail.map(s=>({k:s.k,ph:1})))}
+ else if(ph==="android"){p.push({k:"Your address bar",q:"abar"});const b=aBars[pick.bar];if(b){p.push(b.first,...aTail)}else p.push({k:"First tap",ph:1},...aTail.map(s=>({k:s.k,ph:1})))}
+ else if(ph==="chromeIOS")p.push(...textSteps.chromeIOS);
+ else if(ph==="samsung")p.push(...textSteps.samsung);
+ else p.push({k:"Your bar",ph:1},{k:"First tap",ph:1},{k:"Then the steps",ph:1});
+ return p;
+}
+function start(){
+ pick={inapp:inApp};
+ if(iPhone&&!chromeIOS&&!otherIOS)pick.phone="iphone";
+ else if(iPhone&&chromeIOS)pick.phone="chromeIOS";
+ else if(iPhone)pick.phone="iphone";
+ else if(android&&samsung)pick.phone="samsung";
+ else if(android)pick.phone="android";
+}
+const mini=pos=>`<svg viewBox="0 0 22 38" fill="none"><rect x="1" y="1" width="20" height="36" rx="4" stroke="#0E322B" stroke-width="1.6"/><rect x="4" y="${pos==="top"?5:28}" width="14" height="5" rx="1.5" fill="#19453D"/></svg>`;
+const choose=(letter,opt)=>`<button class="opt" data-pick="${letter}"><span class="l">${letter}</span><span class="c"><b>${esc(opt.c)}</b>${opt.s?`<span>${esc(opt.s)}</span>`:""}${opt.pos?`<span class="row">${mini(opt.pos)}<img src="${S+opt.img}" alt=""></span>`:`<img src="${S+opt.img}" alt="">`}${opt.img2?`<img src="${S+opt.img2}" alt="" style="margin-top:4px">`:""}</span></button>`;
+const allLinks=`<p class="small"><button class="link" data-sheet="gsheet">Not sure? Show all the steps</button> · <button class="link" data-sheet="vsheet">Watch the video</button></p>`;
+function render(){
+ path=build(); if(i>=path.length)i=path.length-1; const s=path[i], real=path.filter(x=>!x.ph).length, n=path.length;
+ $("pf").style.width=Math.round((i+1)/n*100)+"%";
+ $("count").textContent=`Step ${i+1} of ${n}`;
+ $("back").hidden=i===0;
+ let h="";
+ if(s.q==="inapp"){h=`<h1>Open this page in ${iPhone||iPad?"Safari":"Chrome"} first</h1><p class="sub">You opened the link inside another app. Its own browser can't add Campa to your home screen.</p><div class="note"><b>How:</b> tap the ${iPhone||iPad?"⋯ or share":"⋮"} button in this app and choose <b>Open in ${iPhone||iPad?"Safari":"Chrome"}</b> (or Open in browser).</div><div class="foot"><button class="btn" id="copy">Copy the link</button><button class="link" data-next>Carry on here anyway</button></div>`}
+ else if(s.q==="phone"){h=`<h1>Which phone do you have?</h1><p class="sub">Then we'll show the steps for it, one at a time.</p><div class="opts two"><button class="opt big" data-phone="iphone"><span class="l">A</span>${phoneIcon}<b>iPhone</b><span>in Safari</span></button><button class="opt big" data-phone="android"><span class="l">B</span>${phoneIcon}<b>Android</b><span>in Chrome</span></button></div><div class="foot">${computer?`<p class="small">Tip: open Campa on your phone first, with the code on the right.</p>`:""}${allLinks}</div>`}
+ else if(s.q==="bar"){h=`<h1>Which one looks like your Safari bar?</h1><p class="sub">Look at your iPhone. It shows one of these.</p><div class="opts bars">${Object.entries(bars).map(([l,o])=>choose(l,o)).join("")}</div><div class="foot">${allLinks}</div>`}
+ else if(s.q==="abar"){h=`<h1>Where's your address bar?</h1><p class="sub">Look at your phone. Chrome shows one of these.</p><div class="opts bars">${Object.entries(aBars).map(([l,o])=>choose(l,o)).join("")}</div><div class="foot">${allLinks}</div>`}
+ else{
+  const first=s.k==="First tap";
+  h=`<h1>${esc(s.t)}</h1>${s.b?`<p class="sub">${esc(s.b)}</p>`:""}${s.p||""}`;
+  if(first&&pick.phone==="iphone"){const b=bars[pick.bar];h+=`<div class="note">Your bar: <b>${pick.bar}, ${esc(b.c.toLowerCase())}</b>. <button class="link" data-again>Not your bar? Choose again</button></div>`}
+  if(first&&pick.phone==="android"){const b=aBars[pick.bar];h+=`<div class="note">Your address bar: <b>${esc(b.c.toLowerCase())}</b>. <button class="link" data-again>Not this one? Choose again</button></div>`}
+  h+= s.done?`<div class="foot">${computer||iPad?"":`<a class="btn out" href="https://app.playcampa.com">Open Campa</a>`}<button class="link" data-restart>Start again</button></div>`:`<div class="foot stick"><button class="btn" data-next>Done, next</button></div>`;
+ }
+ $("screen").innerHTML=h;
+ $("list").innerHTML=path.map((x,j)=>`<li class="${j<i?"done":j===i?"now":""}"><i>${j<i?"✓":j+1}</i>${esc(x.k)}</li>`).join("");
+ window.scrollTo(0,0);
+}
+function go(n,push){i=n;render();if(push)history.pushState({step:i,pick},"")}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,[data-sheet]"); if(!t)return;
+ if(t.dataset.phone){pick.phone=t.dataset.phone;delete pick.bar;go(i+1,1)}
+ else if(t.dataset.pick){pick.bar=t.dataset.pick;go(i+1,1)}
+ else if("next" in t.dataset){if(path[i].q==="inapp")pick.inappSeen=1;go(i+1,1)}
+ else if("again" in t.dataset){go(path.findIndex(x=>x.q==="bar"||x.q==="abar"),1)}
+ else if("restart" in t.dataset){start();go(0,1)}
+ else if(t.id==="back"){history.back()}
+ else if(t.id==="copy"){navigator.clipboard&&navigator.clipboard.writeText(location.href.split("#")[0]).then(()=>{t.textContent="Copied. Paste it in "+(iPhone||iPad?"Safari":"Chrome")},()=>{})}
+ else if(t.dataset.sheet){showSheet(t.dataset.sheet,1)}
+ else if(t.classList.contains("close")){history.state&&history.state.sheet?history.back():hideSheet()}
+});
+// sheets (video, guide)
+let open=null;
+function showSheet(id,push){const el=$(id);if(!el)return;el.classList.add("open");document.body.classList.add("locked");open=el;const v=el.querySelector("video");if(v){try{v.play()}catch(e){}}if(push)history.pushState({sheet:id,step:i,pick},"")}
+function hideSheet(){if(!open)return;const v=open.querySelector("video");if(v)v.pause();open.classList.remove("open");document.body.classList.remove("locked");open=null}
+window.addEventListener("popstate",e=>{hideSheet();const st=e.state;if(st&&st.sheet){showSheet(st.sheet,0)}if(st&&typeof st.step==="number"){pick=Object.assign({},st.pick);i=st.step}else{start();i=0}render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){history.state&&history.state.sheet?history.back():hideSheet()}});
+start(); history.replaceState({step:0,pick},""); render();
+const h={"#video":"vsheet","#guide":"gsheet"}[location.hash]; if(h)showSheet(h,0);
+}
 </script>
 </body></html>
