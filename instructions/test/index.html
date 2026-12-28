@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Campa phone check (test)</title>
+<style>
+body{margin:0;font:400 17px/1.5 Inter,system-ui,sans-serif;background:#0E322B;color:#fff;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;padding:28px 20px}
+h1{font:800 28px/1.1 system-ui;margin:0 0 6px}
+.k{font-size:14px;color:rgba(255,255,255,.65);margin:0 0 20px}
+.card{background:#19453D;border-radius:16px;padding:16px;margin-bottom:12px}
+.card b{display:block;font-size:13px;color:#C0F7EA;font-weight:600;margin-bottom:2px}
+.big{font-size:22px;font-weight:700}
+code{display:block;font:12px/1.4 ui-monospace,monospace;color:rgba(255,255,255,.7);word-break:break-all;margin-top:6px}
+</style></head><body><main>
+<h1>Phone check</h1>
+<p class="k">Test page for the instructions page. It only reads what your browser tells every website, and saves nothing.</p>
+<div class="card"><b>Would show</b><div class="big" id="show"></div></div>
+<div class="card"><b>Phone</b><div id="dev"></div></div>
+<div class="card"><b>Browser</b><div id="br"></div></div>
+<div class="card"><b>Version</b><div id="ver"></div></div>
+<div class="card"><b>Already added to the home screen?</b><div id="sa"></div></div>
+<div class="card"><b>What the browser sent</b><code id="ua"></code></div>
+</main>
+<script>
+{
+const ua=navigator.userAgent, $=i=>document.getElementById(i);
+const touch=navigator.maxTouchPoints>1;
+const iPad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&touch);
+const iPhone=/iPhone|iPod/.test(ua);
+const android=/Android/.test(ua);
+const ios=iPhone||iPad;
+const inApp=[["Instagram",/Instagram/],["Facebook",/FBAN|FBAV|FB_IAB/],["Messenger",/Messenger|FBAN\/Messenger/],["WhatsApp",/WhatsApp/],["TikTok",/BytedanceWebview|musical_ly|TikTok/],["LinkedIn",/LinkedInApp/],["Snapchat",/Snapchat/],["Line",/ Line\//]].find(([,r])=>r.test(ua));
+let br="Other";
+if(inApp)br=inApp[0]+"'s own browser";
+else if(/SamsungBrowser/.test(ua))br="Samsung Internet";
+else if(/CriOS/.test(ua))br="Chrome (on iPhone)";
+else if(/FxiOS|Firefox/.test(ua))br="Firefox";
+else if(/EdgiOS|EdgA|Edg\//.test(ua))br="Edge";
+else if(/OPR|OPiOS/.test(ua))br="Opera";
+else if(android&&/; wv\)/.test(ua))br="An app's own browser (Android)";
+else if(android&&/Chrome\//.test(ua))br="Chrome";
+else if(ios&&/Safari/.test(ua))br="Safari";
+else if(ios)br="An app's own browser (iPhone)";
+else if(/Chrome\//.test(ua))br="Chrome";
+else if(/Safari/.test(ua))br="Safari";
+const os=(ua.match(/OS (\d+)[_.](\d+)/)||[]).slice(1).join(".");
+const saf=(ua.match(/Version\/(\d+(\.\d+)?)/)||[])[1];
+const andv=(ua.match(/Android (\d+(\.\d+)?)/)||[])[1];
+const chv=(ua.match(/(?:Chrome|CriOS)\/(\d+)/)||[])[1];
+let ver=[];
+if(ios){ver.push("iOS reported: "+(os||"?"));if(saf)ver.push("Safari version: "+saf);}
+if(android){ver.push("Android "+(andv||"?"));}
+if(chv)ver.push("Chrome "+chv);
+const standalone=window.navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+let show;
+if(standalone)show="Already on your home screen";
+else if(inApp||br.startsWith("An app"))show="Open in "+(ios?"Safari":"Chrome")+" first";
+else if(iPhone)show="iPhone steps"+(br==="Safari"?" (Safari)":" ("+br+")");
+else if(iPad)show="iPad steps";
+else if(android)show="Android steps ("+br+")";
+else show="All phones (computer)";
+$("show").textContent=show;
+$("dev").textContent=iPhone?"iPhone":iPad?"iPad":android?"Android":"Computer (not a phone)";
+$("br").textContent=br;
+$("ver").textContent=ver.join(" · ")||"Not needed";
+$("sa").textContent=standalone?"Yes":"No";
+$("ua").textContent=ua;
+}
+</script>
+</body></html>

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## www-b12, 29 Dec 2026
+- WEBSITE: test page www.playcampa.com/instructions/test that shows which phone and browser it detects (not linked anywhere, hidden from search engines).
+
 ## www-b11, 28 Dec 2026
 - WEBSITE: new page www.playcampa.com/instructions: Watch the video and See the guide open on the spot and close back to the two choices, plus Open the app. Stand-in video and guide for now.
 
