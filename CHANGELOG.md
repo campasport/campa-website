@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## www-b9, 28 Dec 2026
+- WEBSITE: the site moves to www.playcampa.com, to match the social handles. Open the app and the QR code go to app.playcampa.com, and old campasport.com.au links forward to the same page on the new address.
+
 ## www-b8, 27 Dec 2026
 - WEBSITE: on phones the logo, headline and body text sit in the open sky inside the ring of faces, with the body text in three shorter lines, so less of the faces is covered.
 - WEBSITE: on computers the QR code card comes before Open the app, and short laptop screens fit without scrolling.
