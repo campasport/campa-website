@@ -134,7 +134,7 @@ let st={};
 function initial(){const s={};if(iPhone||iPad)s.phone=chromeIOS?"chromeIOS":"iphone";else if(android)s.phone=samsung?"samsung":"android";return s}
 const choose=(letter,o)=>`<button class="opt" data-bar="${letter}"><span class="l">${letter}</span><span class="c"><b>${esc(o.c)}</b>${o.s?`<span class="s">${esc(o.s)}</span>`:""}${o.pos?`<span class="row">${mini(o.pos)}<img src="${S+o.img}" alt=""></span>`:`<img src="${S+o.img}" alt="">`}${o.img2?`<img src="${S+o.img2}" alt="" style="margin-top:4px">`:""}</span></button>`;
 const cards=(list,from)=>list.map((x,i)=>`<div class="card${st.done&&st.done[i]?" done":""}" data-card="${i}"><span class="n">${st.done&&st.done[i]?"✓":i+from}</span><span class="t"><b>${esc(x[0])}</b>${x[1]?`<span class="h">${esc(x[1])}</span>`:""}</span>${x[2]||""}</div>`).join("");
-const more=`<p class="more"><button class="link" data-sheet="gsheet">Not sure? Show all the steps</button> · <button class="link" data-sheet="vsheet">Watch the full video</button></p>`;
+const more=`<p class="more"><button class="link" data-sheet="gsheet">Not sure? Show all the steps</button></p>`;
 function render(){
  const ph=st.phone, isA=ph==="android"||ph==="samsung", browser=isA?(ph==="samsung"?"Samsung Internet":"Chrome"):"Safari", icon=isA&&ph!=="samsung"?CHROME:(ph==="chromeIOS"?CHROME:SAFARI);
  let h="";
@@ -153,7 +153,6 @@ function render(){
  if(!b){h+=`<div class="sh"><span class="n">2</span><h2>${q}</h2></div><p class="sub indent">Look at the bottom of your screen${ph==="iphone"?"":", or the top"}. Tap the one you see, and the next steps show underneath.</p><div class="opts bars">${Object.entries(ch).map(([l,o])=>choose(l,o)).join("")}</div>${more}`;$("screen").innerHTML=h;return}
  const list=ph==="iphone"?[b.first,...(b.share?[iShare]:[]),...iTail]:[b.first,...aTail];
  h+=`<div class="sh"><span class="n">2</span><h2>${ph==="iphone"?"Your Safari bar":"Your address bar"}</h2></div><div class="picked" id="picked"><span class="l">${st.bar}</span><b>${esc(b.c)}</b><button class="link" data-change>Change</button></div>`;
- h+=st.play?`<div class="clip"><video id="cv" src="${CL+b.clip}" playsinline autoplay muted controls loop></video></div><p class="more" style="margin:-4px 0 14px"><button class="link" data-stop>Hide the video</button></p>`:`<button class="watch" data-play><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg>Watch the next steps (${b.len} seconds)</button>`;
  h+=`<p class="tip">Then these steps, on the Campa page. Tap each one here when you've done it.</p>`+cards(list,3)+more;
  $("screen").innerHTML=h;
 }
