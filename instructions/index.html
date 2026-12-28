@@ -51,7 +51,7 @@ h2{font-family:"Mona Sans";font-weight:800;font-stretch:90%;letter-spacing:-.015
 .two{grid-template-columns:1fr 1fr}
 .picked{display:flex;align-items:center;gap:10px;border:2px solid var(--g7);background:var(--gl);border-radius:14px;padding:10px 12px;margin:0 0 10px}
 .picked .l{flex:none;width:26px;height:26px;border:2px solid var(--g);border-radius:7px;font:700 13px/22px Inter;text-align:center;background:#fff}
-.picked b{flex:1;font-weight:600}
+.picked b{flex:1;font-weight:600}.picked .ic svg{width:24px;height:24px}
 .link{all:unset;cursor:pointer;color:var(--g7);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .watch{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border-radius:999px;background:var(--g);color:#fff;font:600 15px/1 Inter;margin:0 0 12px;box-sizing:border-box}
 .clip{position:relative;margin:0 auto 14px;max-width:300px;border-radius:20px;overflow:hidden;background:#000}
@@ -139,7 +139,7 @@ function render(){
  const first=computer
   ?`<div class="first"><span class="n">1</span><span><b>Open Campa in ${browser} on your ${isA?"phone":"iPhone"}</b><span class="h">Point your phone's camera at the code on the right and tap the link. It opens app.playcampa.com in ${browser}, your internet app.</span></span><span class="ic">${icon}</span></div>`
   :`<div class="first"><span class="n">1</span><span style="flex:1"><b>Open Campa in ${browser}, your internet app</b><span class="h">It opens in a new tab, so these steps stay open in this one.</span><a class="go" href="https://app.playcampa.com" target="_blank" rel="noopener">Open app.playcampa.com</a></span><span class="ic">${icon}</span></div>`;
- if(computer)h+=`<p class="note"><b>Changed your mind?</b> <button class="link" data-phone="">Pick a different phone</button></p>`;
+ h+=`<div class="picked"><span class="ic" style="flex:none;width:26px;height:26px;display:flex;align-items:center;justify-content:center">${phoneIcon}</span><b>${{iphone:"iPhone, in Safari",android:"Android, in Chrome",chromeIOS:"iPhone, in Chrome",samsung:"Android, in Samsung Internet"}[ph]}</b><button class="link" data-phone="">Change</button></div>`;
  h+=first;
  const ch=ph==="iphone"?bars:ph==="android"?aBars:null;
  if(!ch){h+=`<p class="tip">Then these steps, in ${browser}. Tap each one when you've done it.</p>`+cards(words[ph],2)+more;$("screen").innerHTML=h;return}

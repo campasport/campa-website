@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b17, 29 Dec 2026
+
+- WEBSITE/TRIAL: instructions show your phone at the top (for example "iPhone, in Safari") with Change, in the same style as your Safari bar, so anyone can switch phone on a phone or a computer (Joseph 29 Dec).
+
 ## www-b16, 29 Dec 2026
 
 - WEBSITE/TRIAL: instructions numbered as one list (Joseph 29 Dec). Step 1 is one card: Open Campa in Safari (or Chrome), your internet app, with the icon and the button. Step 2 is picking your bar. Your steps go on from 3.
