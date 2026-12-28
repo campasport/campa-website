@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b15, 29 Dec 2026
+
+- WEBSITE/TRIAL: www.playcampa.com/instructions is one page (option D, Joseph 29 Dec). Phones start with Open Campa in Safari (or Chrome), which opens app.playcampa.com in a new tab, then a Safari or Chrome icon with "your internet app", then the bars. Tapping your bar shows your steps underneath as cards with pictures and rings, ticked as you tap them, and Watch your steps plays a short clip of only your bar's steps (cut from the approved video). Change brings the bars back. Computers ask which phone first and keep the QR code beside it.
+
 ## www-b14, 29 Dec 2026
 
 - WEBSITE/TRIAL: www.playcampa.com/instructions asks one question at a time (design E). Phones open on their own steps: iPhone asks which Safari bar you see (A to D), Android asks where the address bar is, then one step per screen with the tap ringed, Done, next and Choose again. Computers ask which phone first and keep the QR code and ticked steps on the right. Chrome on iPhone and Samsung Internet get worded steps; links opened inside Instagram or Facebook are told to open Safari or Chrome first.
