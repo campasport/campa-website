@@ -49,10 +49,19 @@ footer{margin-top:auto;padding-top:28px;font-size:13px;color:rgba(255,255,255,.6
 #vsheet video{width:100%;max-width:420px;max-height:100%;aspect-ratio:9/16;border-radius:16px;background:#000}
 #gsheet img{width:100%;max-width:640px;border-radius:12px;display:block;margin-bottom:12px;background:#fff}
 .dl{font-size:14px;color:rgba(255,255,255,.75);margin:4px 0 8px}
+.desk{display:none;width:100%;background:#fff;color:var(--g800);border-radius:20px;padding:20px;gap:18px;align-items:center;text-align:left;margin:0 0 22px}
+.desk img{width:132px;height:132px;flex:none}
+.desk b{display:block;font:700 19px/1.25 Inter;margin-bottom:4px}
+.desk span{display:block;font-size:15px;color:#3d5a52}
+.or{display:none;font-size:14px;color:rgba(255,255,255,.7);margin:0 0 12px}
+body.computer .desk{display:flex}body.computer .or{display:block}
+@media(min-width:900px){main{max-width:560px}}
 </style></head><body><main>
 <svg class="mark" role="img" aria-label="Campa" viewBox="724 152.25 474.5 297.75"><g transform="translate(882.257 150.857) scale(0.42097)"><g fill="none" stroke="currentColor" stroke-width="18.67" stroke-linecap="butt"><circle cx="200" cy="200" r="180" transform="rotate(-90 200 200)"/><line x1="200" y1="20" x2="200" y2="380"/><line x1="20" y1="200" x2="380" y2="200"/><path d="M67.354,141.844 A160,104 0 0 1 332.646,141.844"/><path d="M332.646,258.156 A160,104 0 0 1 67.354,258.156"/><path d="M141.844,332.646 A104,160 0 0 1 141.844,67.354"/><path d="M258.156,67.354 A104,160 0 0 1 258.156,332.646"/></g></g><g fill="currentColor"><path fill-rule="evenodd" d="M798.53 391.28C796.64 379.57 787.41 369.64 769.66 369.64C749.67 369.64 737.01 381.11 737.01 404.18C737.01 420.15 745.65 436.59 768.95 436.59C783.74 436.59 794.98 429.49 798.53 413.05L811.07 413.05C809.06 431.74 792.97 447.47 768.84 447.47C747.54 447.47 724.47 435.76 724.47 402.88C724.47 378.27 739.85 358.75 768.72 358.75C785.63 358.75 808.94 365.97 811.07 391.28L798.53 391.28Z"/><path fill-rule="evenodd" d="M860.75 372.47L844.90 409.86L876.96 409.86L860.75 372.47M881.57 420.74L840.16 420.74L829.40 445.35L815.91 445.35L854.12 360.88L868.44 360.88L906.65 445.35L892.33 445.35L881.57 420.74Z"/><path fill-rule="evenodd" d="M1000.22 360.88L1017.61 360.88L1017.61 445.35L1005.07 445.35L1005.07 375.31L1004.83 375.31L971.94 445.35L960.82 445.35L928.06 376.73L927.82 376.73L927.82 445.35L915.28 445.35L915.28 360.88L932.91 360.88L966.38 430.91L1000.22 360.88Z"/><path fill-rule="evenodd" d="M1079.00 400.63C1091.42 400.63 1095.56 393.89 1095.56 385.37C1095.56 377.33 1090.83 371.77 1081.25 371.77L1048.83 371.77L1048.83 400.63L1079.00 400.63M1036.29 360.88L1079.83 360.88C1098.40 360.88 1108.10 369.40 1108.10 385.13C1108.10 400.98 1098.40 411.51 1080.65 411.51L1048.83 411.51L1048.83 445.35L1036.29 445.35L1036.29 360.88Z"/><path fill-rule="evenodd" d="M1152.10 372.47L1136.25 409.86L1168.31 409.86L1152.10 372.47M1172.92 420.74L1131.52 420.74L1120.75 445.35L1107.27 445.35L1145.48 360.88L1159.79 360.88L1198.00 445.35L1183.69 445.35L1172.92 420.74Z"/></g></svg>
 <h1>Add Campa to your home screen</h1>
 <p class="lede">No download needed. It opens like an app. Pick whichever suits you, for iPhone or Android.</p>
+<div class="desk"><img src="/assets/qr-instructions.svg" alt="QR code that opens this page on your phone"><div><b>Open this page on your phone</b><span>Point your phone's camera at the code and tap the link. You'll get the steps for your phone.</span></div></div>
+<p class="or">Or watch here: the steps for every phone</p>
 <div class="choices">
 <button class="choice" data-open="vsheet"><div class="pic vid" style="background-image:url(/assets/install/cover.jpg)"></div><b>Watch the video</b><span>Under a minute</span></button>
 <button class="choice" data-open="gsheet"><div class="pic doc" style="background-image:url(/assets/install/guide-1.jpg)"></div><b>See the guide</b><span>Step by step, with pictures</span></button>
@@ -63,6 +72,8 @@ footer{margin-top:auto;padding-top:28px;font-size:13px;color:rgba(255,255,255,.6
 <div class="sheet" id="vsheet" role="dialog" aria-modal="true" aria-label="Video"><div class="bar"><b>Video</b><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="body"><video controls playsinline preload="none" poster="/assets/install/cover.jpg"><source src="/assets/install/campa-home-screen.mp4" type="video/mp4"></video></div></div>
 <div class="sheet" id="gsheet" role="dialog" aria-modal="true" aria-label="Guide"><div class="bar"><b>Guide</b><button class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="body"><img src="/assets/install/guide-1.jpg" alt="Add Campa to your home screen, step by step for iPhone and Android" loading="lazy"><a class="dl" href="/assets/install/campa-home-screen.pdf">Save the guide as a PDF</a></div></div>
 <script>
+{const u=navigator.userAgent;const phone=/iPhone|iPod|iPad|Android/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if(!phone)document.body.classList.add("computer");}
+
 (function(){
   var open=null;
   function show(id,push){var el=document.getElementById(id);if(!el)return;el.classList.add("open");document.body.classList.add("locked");open=el;

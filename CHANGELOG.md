@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## www-b13, 29 Dec 2026
+- WEBSITE: instructions page on a computer starts with a QR code card, "Open this page on your phone", then "Or watch here: the steps for every phone". Phones unchanged.
+
 ## www-b12, 29 Dec 2026
 - WEBSITE: test page www.playcampa.com/instructions/test that shows which phone and browser it detects (not linked anywhere, hidden from search engines).
 
