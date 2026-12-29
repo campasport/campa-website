@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b28, 29 Dec 2026
+
+- WEBSITE/TRIAL: instructions step 1's small print reworded (Joseph 29 Dec: "It's confusing"): Don't do the steps on this instructions page, or the new icon will open these instructions, not Campa.
+
 ## www-b27, 29 Dec 2026
 
 - WEBSITE/TRIAL: instructions cover every phone and internet app (Joseph 29 Dec: "Go through every option, both iPhone and Android").
