@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b24, 29 Dec 2026
+
+- WEBSITE/TRIAL: the iPhone steps' last card now says to open Campa from the home screen and tap Turn on in a game for alerts, now a real alert has reached an iPhone (29 Dec 2026). Android follows once tested. The PDF guide and video are unchanged.
+
 ## www-b23, 29 Dec 2026
 
 - WEBSITE/TRIAL: instructions page redesigned to be cleaner (Joseph 29 Dec): horizontal Campa logo top left; step 1 one line with the Safari or Chrome icon in front of Open; full-width Open button; soft apricot callout with the address bar picture; thin lines and soft shadows; steps 3 onwards as one list with pictures under the words on phones; shorter hints.
