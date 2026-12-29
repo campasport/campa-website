@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b30, 29 Dec 2026
+
+- WEBSITE/TRIAL: the Android Chrome bar pictures show the three dots, not the red update arrow the test phone had (Joseph 29 Dec). The red arrow has its own note under the step: See a red arrow, not three dots? Chrome wants an update. Tap the arrow: it opens the same menu. Same in the picture guide and PDF.
+
 ## www-b29, 29 Dec 2026
 
 - WEBSITE/TRIAL: the picture guide and PDF (Not sure? Show all the steps) match the instructions page (Joseph 29 Dec: "Update the guide"). Android shows all three names Chrome gives the row, Tap Install says to pick Install over Create shortcut, and the notes cover Samsung Internet, iPad, and Firefox, Edge and other internet apps. iPhone: Tap View More says to skip it if it isn't there.
