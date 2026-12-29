@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b31, 29 Dec 2026
+
+- WEBSITE/TRIAL: Android steps mention game alerts in Done, now a real alert has reached an Android phone (Joseph's Samsung, 29 Dec 2026), and the help box says what to do if alerts don't show on the lock screen: set lock screen notifications to Cards, not Icons only.
+
 ## www-b30, 29 Dec 2026
 
 - WEBSITE/TRIAL: the Android Chrome bar pictures show the three dots, not the red update arrow the test phone had (Joseph 29 Dec). The red arrow has its own note under the step: See a red arrow, not three dots? Chrome wants an update. Tap the arrow: it opens the same menu. Same in the picture guide and PDF.

@@ -150,7 +150,7 @@ const bars={
  B:{c:"Three dots on the right",s:"iOS 26",img:"c-j26.jpg",clip:"iphone-b.mp4",len:21,first:["Tap the three dots","At the bottom right",im("j26.jpg",86.7,42.1)],share:1},
  C:{c:"Share right in the bar",s:"Older iPhones too",img:"b3.jpg",clip:"iphone-c.mp4",len:18,first:["Tap Share","In the row of buttons at the bottom",im("b3.jpg",48.6,70.75)]},
  D:{c:"Address at the top, buttons at the bottom",s:"",img:"c-b4top.jpg",img2:"c-b4bot.jpg",clip:"iphone-d.mp4",len:18,first:["Tap Share at the bottom","In the row of buttons at the bottom",im("b4bot.jpg",48.6,48.9)]}};
-const aTail=[["Tap Add to Home screen","Phones name it differently: yours shows one of these. Scroll down the menu to find it",aMenu],["Tap Install","If it offers Install or Create shortcut, pick Install. If your phone then asks, tap Add to home screen",im("a-inst.jpg",84,79.7,19)],["Done!","Campa is on your home screen. Not there? Swipe up to see all your apps"]];
+const aTail=[["Tap Add to Home screen","Phones name it differently: yours shows one of these. Scroll down the menu to find it",aMenu],["Tap Install","If it offers Install or Create shortcut, pick Install. If your phone then asks, tap Add to home screen",im("a-inst.jpg",84,79.7,19)],["Done!","Campa is on your home screen. Not there? Swipe up to see all your apps. To get game alerts, tap Turn on in a game you've joined"]];
 const aBars={
  A:{c:"At the top",s:"The three dots are at the top right. Most phones",img:"b5.jpg",pos:"top",clip:"android-a.mp4",len:18,first:["Tap the three dots","Top right",im("b5.jpg",94.2,47.5),aUpdate]},
  B:{c:"At the bottom",s:"The three dots are at the bottom right",img:"b6.jpg",pos:"bottom",clip:"android-b.mp4",len:18,first:["Tap the three dots","Bottom right",im("b6.jpg",94.2,51.8),aUpdate]}};
@@ -158,7 +158,7 @@ const words={
  android:[["Tap the three dots ⋮","Top right or bottom right, next to the address",im("b5.jpg",94.2,47.5),aUpdate],...aTail],
  chromeIOS:[["Tap Share","The square with an arrow, right of the address"],["Tap Add to Home Screen","Scroll down the list if you can't see it. If there's a View More arrow, tap it first"],["Tap Add","Top right"],["Done!","Open Campa from your home screen. To get game alerts, tap Turn on in a game you've joined"]],
  ipad:[["Tap Share","The square with an arrow, at the top of the screen"],["Tap Add to Home Screen","Scroll down the list if you can't see it. If there's a View More arrow, tap it first"],["Tap Add","Top right"],["Done!","Open Campa from your home screen. To get game alerts, tap Turn on in a game you've joined"]],
- samsung:[["Tap the menu","The three lines at the bottom right"],["Tap Add page to","The + button. Swipe the menu across if you can't see it"],["Tap Home screen","Then Add, or Install, if it asks"],["Done!","Campa is on your home screen. Not there? Swipe up to see all your apps"]]};
+ samsung:[["Tap the menu","The three lines at the bottom right"],["Tap Add page to","The + button. Swipe the menu across if you can't see it"],["Tap Home screen","Then Add, or Install, if it asks"],["Done!","Campa is on your home screen. Not there? Swipe up to see all your apps. To get game alerts, tap Turn on in a game you've joined"]]};
 let st={};
 function initial(){const s={};if(iPhone||iPad)s.phone=chromeIOS?"chromeIOS":iPad?"ipad":"iphone";else if(android)s.phone=samsung?"samsung":"android";return s}
 const choose=(letter,o)=>`<button class="opt" data-bar="${letter}"><span class="l">${letter}</span><span class="c"><b>${esc(o.c)}</b>${o.s?`<span class="s">${esc(o.s)}</span>`:""}${o.pos?`<span class="row">${mini(o.pos)}<img src="${S+o.img}" alt=""></span>`:`<img src="${S+o.img}" alt="">`}${o.img2?`<img src="${S+o.img2}" alt="" style="margin-top:4px">`:""}</span></button>`;
@@ -167,7 +167,7 @@ const more=`<p class="more"><button class="link" data-sheet="gsheet">Not sure? S
 const COPY=`<button class="link" data-copy>Copy the address</button>`;
 const help=ph=>{const a=ph==="iphone"||ph==="ipad"||ph==="chromeIOS",app=ph==="samsung"?"Samsung Internet":ph==="chromeIOS"||!a?"Chrome":"Safari";
  const sw=ph==="android"?`<br><b>Using Samsung Internet, not Chrome?</b> <button class="link" data-phone="samsung">See those steps</button>`:ph==="samsung"?`<br><b>Using Chrome?</b> <button class="link" data-phone="android">See those steps</button>`:"";
- return `<div class="note help"><b>Can't see these buttons?</b> Campa may have opened inside another app, like Gmail or Facebook. Open ${app} itself and go to <span class="addr">app.playcampa.com</span> ${COPY}${sw}</div>`};
+ return `<div class="note help"><b>Can't see these buttons?</b> Campa may have opened inside another app, like Gmail or Facebook. Open ${app} itself and go to <span class="addr">app.playcampa.com</span> ${COPY}${sw}${a?"":`<br><b>Alerts not showing on your lock screen?</b> In your phone's Settings, set lock screen notifications to Cards, not Icons only.`}</div>`};
 function render(){
  const ph=st.phone, isA=ph==="android"||ph==="samsung", browser=isA?(ph==="samsung"?"Samsung Internet":"Chrome"):ph==="chromeIOS"?"Chrome":"Safari", icon=ph==="samsung"?"":isA||ph==="chromeIOS"?CHROME:SAFARI;
  let h="";
