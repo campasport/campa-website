@@ -128,7 +128,7 @@ const mini=pos=>`<svg viewBox="0 0 22 38" fill="none"><rect x="1" y="1" width="2
 const im=(src,x,y,size)=>`<span class="im"><img src="${S+src}" alt="">${x!=null?`<span class="ring" style="left:${x}%;top:${y}%${size?`;width:${size}%;height:auto;aspect-ratio:1`:""}"></span>`:""}</span>`;
 // steps
 const iShare=["Tap Share","In the menu that opened",im("i-menu.jpg",16.4,56.2)];
-const iTail=[["Tap View More","The down arrow, bottom right",im("i-vm.jpg",82.7,40,19)],["Tap Add to Home Screen","Scroll down a little if you can't see it",im("i-ahs.jpg",9.8,51.4)],["Tap Add","Top right",im("i-add.jpg",88.1,18)],["Done!","Campa is on your home screen",im("i-home.jpg")]];
+const iTail=[["Tap View More","The down arrow, bottom right",im("i-vm.jpg",82.7,40,19)],["Tap Add to Home Screen","Scroll down a little if you can't see it",im("i-ahs.jpg",9.8,51.4)],["Tap Add","Top right",im("i-add.jpg",88.1,18)],["Done!","Open Campa from your home screen. To get game alerts, tap Turn on in a game you've joined",im("i-home.jpg")]];
 const bars={
  A:{c:"Lines icon on the left",s:"Newest iPhones (iOS 27)",img:"c-b1.jpg",clip:"iphone-a.mp4",len:21,first:["Tap the lines icon","Next to the address, at the bottom",im("b1.jpg",28.6,42.6)],share:1},
  B:{c:"Three dots on the right",s:"iOS 26",img:"c-j26.jpg",clip:"iphone-b.mp4",len:21,first:["Tap the three dots","At the bottom right",im("j26.jpg",86.7,42.1)],share:1},
@@ -140,7 +140,7 @@ const aBars={
  B:{c:"At the bottom",s:"The three dots are at the bottom right",img:"b6.jpg",pos:"bottom",clip:"android-b.mp4",len:18,first:["Tap the three dots","Bottom right. Or a red arrow, if Chrome needs an update",im("b6.jpg",94.2,51.8)]}};
 const words={
  android:[["Tap the three dots ⋮","Top right or bottom right, next to the address. Or a red arrow, if Chrome needs an update",im("b5.jpg",94.2,47.5)],...aTail],
- chromeIOS:[["Tap Share","The square with an arrow, right of the address"],["Tap Add to Home Screen","Scroll down the list if you can't see it"],["Tap Add","Top right"],["Done!","Campa is on your home screen"]],
+ chromeIOS:[["Tap Share","The square with an arrow, right of the address"],["Tap Add to Home Screen","Scroll down the list if you can't see it"],["Tap Add","Top right"],["Done!","Open Campa from your home screen. To get game alerts, tap Turn on in a game you've joined"]],
  samsung:[["Tap the menu","The three lines at the bottom right"],["Tap Add page to",""],["Tap Home screen","Then Add if it asks"],["Done!","Campa is on your home screen"]]};
 let st={};
 function initial(){const s={};if(iPhone||iPad)s.phone=chromeIOS?"chromeIOS":"iphone";else if(android)s.phone=samsung?"samsung":"android";return s}
