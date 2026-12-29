@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b25, 29 Dec 2026
+
+- WEBSITE/TRIAL: instructions steps 2 onwards keep their words above the picture at every width (Joseph 29 Dec). On wider phones, tablets and narrow computer windows the words were squeezed into a thin column beside the picture.
+
 ## www-b24, 29 Dec 2026
 
 - WEBSITE/TRIAL: the iPhone steps' last card now says to open Campa from the home screen and tap Turn on in a game for alerts, now a real alert has reached an iPhone (29 Dec 2026). Android follows once tested. The PDF guide and video are unchanged.
