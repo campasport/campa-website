@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b35, 29 Dec 2026
+
+- WEBSITE: a top bar on every page, with the Campa logo on the left and Help and Instructions on the right. The holding page's logo, headline and body text stay centred where they were. New Help page at playcampa.com/help with six common questions that fold open and hello@playcampa.com. Campa's help bot sits above them and shows once it is switched on (Joseph, 29 Dec 2026, option C, BACKLOG 441).
+
 ## www-b34, 29 Dec 2026
 
 - WEBSITE/TRIAL: the iPhone steps use the app's Safari bar drawings, in one style on a solid grey box, with a radio circle on each bar choice (the picked one goes light green), the one-row pictures centred, and "Tap Add in the top right corner". The PDF guide's iPhone page and the video, with its four iPhone clips, show the same drawings, and the video's rings now sit on the buttons (Joseph 29 Dec: "build everything that affects it").
