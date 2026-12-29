@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b29, 29 Dec 2026
+
+- WEBSITE/TRIAL: the picture guide and PDF (Not sure? Show all the steps) match the instructions page (Joseph 29 Dec: "Update the guide"). Android shows all three names Chrome gives the row, Tap Install says to pick Install over Create shortcut, and the notes cover Samsung Internet, iPad, and Firefox, Edge and other internet apps. iPhone: Tap View More says to skip it if it isn't there.
+
 ## www-b28, 29 Dec 2026
 
 - WEBSITE/TRIAL: instructions step 1's small print reworded (Joseph 29 Dec: "It's confusing"): Don't do the steps on this instructions page, or the new icon will open these instructions, not Campa.
