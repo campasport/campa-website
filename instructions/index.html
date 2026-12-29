@@ -84,6 +84,9 @@ h2{font-family:"Mona Sans";font-weight:800;font-stretch:90%;letter-spacing:-.015
 .mn em{display:block;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--t2);padding:0 11px 0 43px}
 .note .link{font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .note.help{margin:18px 0 0}
+.alt{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--apl);border-top:1px solid var(--line);font-size:13px;line-height:1.4;color:#3d403d}
+.alt img{flex:none;width:68px;border-radius:9px}.alt b{display:block;font-size:14px;font-weight:600;line-height:1.3;color:var(--g);margin-bottom:1px}
+.alt+.card{border-top:1px solid var(--line)}
 .ring{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border:2.5px solid var(--ap);border-radius:50%;pointer-events:none}
 .tip{font-size:13.5px;color:var(--t2);margin:0 0 12px}
 .note{background:var(--side);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--t2);margin:0 0 18px}.note b{color:var(--g)}
@@ -138,6 +141,7 @@ const mini=pos=>`<svg viewBox="0 0 22 38" fill="none"><rect x="1" y="1" width="2
 const im=(src,x,y,size)=>`<span class="im"><img src="${S+src}" alt="">${x!=null?`<span class="ring" style="left:${x}%;top:${y}%${size?`;width:${size}%;height:auto;aspect-ratio:1`:""}"></span>`:""}</span>`;
 const AI='<svg viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v8A1.5 1.5 0 0 0 5.5 16h13a1.5 1.5 0 0 0 1.5-1.5V12M8 20h8M15 3v7M12 7.5l3 3 3-3"/></svg>';
 const aMenu=`<span class="im mn"><i>${AI}Add to Home screen</i><em>OR</em><i>${AI}Install app</i><em>OR</em><i>${AI}Install and create shortcut</i></span>`;
+const aUpdate=`<div class="alt"><img src="${S}a-update.jpg" alt="A red arrow where the three dots usually are"><span><b>See a red arrow, not three dots?</b>Chrome wants an update. Tap the arrow: it opens the same menu.</span></div>`;
 // steps
 const iShare=["Tap Share","In the menu that opened",im("i-menu.jpg",16.4,56.2)];
 const iTail=[["Tap View More","The down arrow, bottom right. No View More? Go to the next step",im("i-vm.jpg",82.7,40,19)],["Tap Add to Home Screen","Scroll down a little if you can't see it",im("i-ahs.jpg",9.8,51.4)],["Tap Add","Top right",im("i-add.jpg",88.1,18)],["Done!","Open Campa from your home screen. To get game alerts, tap Turn on in a game you've joined",im("i-home.jpg")]];
@@ -148,17 +152,17 @@ const bars={
  D:{c:"Address at the top, buttons at the bottom",s:"",img:"c-b4top.jpg",img2:"c-b4bot.jpg",clip:"iphone-d.mp4",len:18,first:["Tap Share at the bottom","In the row of buttons at the bottom",im("b4bot.jpg",48.6,48.9)]}};
 const aTail=[["Tap Add to Home screen","Phones name it differently: yours shows one of these. Scroll down the menu to find it",aMenu],["Tap Install","If it offers Install or Create shortcut, pick Install. If your phone then asks, tap Add to home screen",im("a-inst.jpg",84,79.7,19)],["Done!","Campa is on your home screen. Not there? Swipe up to see all your apps"]];
 const aBars={
- A:{c:"At the top",s:"The three dots are at the top right. Most phones",img:"b5.jpg",pos:"top",clip:"android-a.mp4",len:18,first:["Tap the three dots","Top right. Or a red arrow, if Chrome needs an update",im("b5.jpg",94.2,47.5)]},
- B:{c:"At the bottom",s:"The three dots are at the bottom right",img:"b6.jpg",pos:"bottom",clip:"android-b.mp4",len:18,first:["Tap the three dots","Bottom right. Or a red arrow, if Chrome needs an update",im("b6.jpg",94.2,51.8)]}};
+ A:{c:"At the top",s:"The three dots are at the top right. Most phones",img:"b5.jpg",pos:"top",clip:"android-a.mp4",len:18,first:["Tap the three dots","Top right",im("b5.jpg",94.2,47.5),aUpdate]},
+ B:{c:"At the bottom",s:"The three dots are at the bottom right",img:"b6.jpg",pos:"bottom",clip:"android-b.mp4",len:18,first:["Tap the three dots","Bottom right",im("b6.jpg",94.2,51.8),aUpdate]}};
 const words={
- android:[["Tap the three dots ⋮","Top right or bottom right, next to the address. Or a red arrow, if Chrome needs an update",im("b5.jpg",94.2,47.5)],...aTail],
+ android:[["Tap the three dots ⋮","Top right or bottom right, next to the address",im("b5.jpg",94.2,47.5),aUpdate],...aTail],
  chromeIOS:[["Tap Share","The square with an arrow, right of the address"],["Tap Add to Home Screen","Scroll down the list if you can't see it. If there's a View More arrow, tap it first"],["Tap Add","Top right"],["Done!","Open Campa from your home screen. To get game alerts, tap Turn on in a game you've joined"]],
  ipad:[["Tap Share","The square with an arrow, at the top of the screen"],["Tap Add to Home Screen","Scroll down the list if you can't see it. If there's a View More arrow, tap it first"],["Tap Add","Top right"],["Done!","Open Campa from your home screen. To get game alerts, tap Turn on in a game you've joined"]],
  samsung:[["Tap the menu","The three lines at the bottom right"],["Tap Add page to","The + button. Swipe the menu across if you can't see it"],["Tap Home screen","Then Add, or Install, if it asks"],["Done!","Campa is on your home screen. Not there? Swipe up to see all your apps"]]};
 let st={};
 function initial(){const s={};if(iPhone||iPad)s.phone=chromeIOS?"chromeIOS":iPad?"ipad":"iphone";else if(android)s.phone=samsung?"samsung":"android";return s}
 const choose=(letter,o)=>`<button class="opt" data-bar="${letter}"><span class="l">${letter}</span><span class="c"><b>${esc(o.c)}</b>${o.s?`<span class="s">${esc(o.s)}</span>`:""}${o.pos?`<span class="row">${mini(o.pos)}<img src="${S+o.img}" alt=""></span>`:`<img src="${S+o.img}" alt="">`}${o.img2?`<img src="${S+o.img2}" alt="" style="margin-top:4px">`:""}</span></button>`;
-const cards=(list,from)=>list.map((x,i)=>`<div class="card${st.done&&st.done[i]?" done":""}" data-card="${i}"><span class="n">${st.done&&st.done[i]?"✓":i+from}</span><span class="t"><b>${esc(x[0])}</b>${x[1]?`<span class="h">${esc(x[1])}</span>`:""}</span>${x[2]||""}</div>`).join("");
+const cards=(list,from)=>list.map((x,i)=>`<div class="card${st.done&&st.done[i]?" done":""}" data-card="${i}"><span class="n">${st.done&&st.done[i]?"✓":i+from}</span><span class="t"><b>${esc(x[0])}</b>${x[1]?`<span class="h">${esc(x[1])}</span>`:""}</span>${x[2]||""}</div>${x[3]||""}`).join("");
 const more=`<p class="more"><button class="link" data-sheet="gsheet">Not sure? Show all the steps</button></p>`;
 const COPY=`<button class="link" data-copy>Copy the address</button>`;
 const help=ph=>{const a=ph==="iphone"||ph==="ipad"||ph==="chromeIOS",app=ph==="samsung"?"Samsung Internet":ph==="chromeIOS"||!a?"Chrome":"Safari";
