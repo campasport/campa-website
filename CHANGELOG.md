@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b32, 29 Dec 2026
+
+- WEBSITE/TRIAL: the iPhone and iPad steps' help box also says what to do if alerts don't show on the lock screen (Joseph 29 Dec: "iPhone has notification options too"): Settings › Notifications › Campa, Allow Notifications and Lock Screen on, Do Not Disturb off.
+
 ## www-b31, 29 Dec 2026
 
 - WEBSITE/TRIAL: Android steps mention game alerts in Done, now a real alert has reached an Android phone (Joseph's Samsung, 29 Dec 2026), and the help box says what to do if alerts don't show on the lock screen: set lock screen notifications to Cards, not Icons only.
