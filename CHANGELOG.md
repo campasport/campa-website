@@ -1,5 +1,16 @@
 # Changelog
 
+## www-b27, 29 Dec 2026
+
+- WEBSITE/TRIAL: instructions cover every phone and internet app (Joseph 29 Dec: "Go through every option, both iPhone and Android").
+- Android in Chrome: step 3's picture shows all three names Chrome gives the row (Add to Home screen, Install app, Install and create shortcut); step 4 says to pick Install if it offers Create shortcut too; Done says where to look if the icon isn't on the home screen.
+- Samsung Internet: clearer wording, and a link to swap between the Chrome and Samsung Internet steps.
+- iPad gets its own steps (Share is at the top). Chrome on iPhone no longer says Safari in step 1.
+- Firefox, Edge, Opera, DuckDuckGo and the Google app (iPhone and Android): a note says the steps are for Safari or Chrome and to open that, with Copy the address.
+- iPhone: Tap View More says to skip it if your iPhone doesn't show it.
+- Every set of steps ends with Can't see these buttons?, for pages opened inside another app such as Gmail.
+- More in-app browsers are recognised (Android apps' built-in browsers, WeChat, Pinterest, X).
+
 ## www-b26, 29 Dec 2026
 
 - WEBSITE/TRIAL: Android step 3 now says to scroll down the menu and that some phones say Install and create shortcut (Joseph's Samsung, 29 Dec).
