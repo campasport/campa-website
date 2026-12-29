@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b26, 29 Dec 2026
+
+- WEBSITE/TRIAL: Android step 3 now says to scroll down the menu and that some phones say Install and create shortcut (Joseph's Samsung, 29 Dec).
+
 ## www-b25, 29 Dec 2026
 
 - WEBSITE/TRIAL: instructions steps 2 onwards keep their words above the picture at every width (Joseph 29 Dec). On wider phones, tablets and narrow computer windows the words were squeezed into a thin column beside the picture.
