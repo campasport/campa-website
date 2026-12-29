@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b34, 29 Dec 2026
+
+- WEBSITE/TRIAL: the iPhone steps use the app's Safari bar drawings, in one style on a solid grey box, with a radio circle on each bar choice (the picked one goes light green), the one-row pictures centred, and "Tap Add in the top right corner". The PDF guide's iPhone page and the video, with its four iPhone clips, show the same drawings, and the video's rings now sit on the buttons (Joseph 29 Dec: "build everything that affects it").
+
 ## www-b33, 29 Dec 2026
 
 - WEBSITE/TRIAL: the iPhone steps' bar B (iOS 26, three dots on the right) is redrawn as a loaded page, a light pill with the reload arrow, instead of the loading X on a dark pill (Joseph, 29 Dec 2026).
