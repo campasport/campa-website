@@ -167,7 +167,7 @@ const more=`<p class="more"><button class="link" data-sheet="gsheet">Not sure? S
 const COPY=`<button class="link" data-copy>Copy the address</button>`;
 const help=ph=>{const a=ph==="iphone"||ph==="ipad"||ph==="chromeIOS",app=ph==="samsung"?"Samsung Internet":ph==="chromeIOS"||!a?"Chrome":"Safari";
  const sw=ph==="android"?`<br><b>Using Samsung Internet, not Chrome?</b> <button class="link" data-phone="samsung">See those steps</button>`:ph==="samsung"?`<br><b>Using Chrome?</b> <button class="link" data-phone="android">See those steps</button>`:"";
- return `<div class="note help"><b>Can't see these buttons?</b> Campa may have opened inside another app, like Gmail or Facebook. Open ${app} itself and go to <span class="addr">app.playcampa.com</span> ${COPY}${sw}${a?"":`<br><b>Alerts not showing on your lock screen?</b> In your phone's Settings, set lock screen notifications to Cards, not Icons only.`}</div>`};
+ return `<div class="note help"><b>Can't see these buttons?</b> Campa may have opened inside another app, like Gmail or Facebook. Open ${app} itself and go to <span class="addr">app.playcampa.com</span> ${COPY}${sw}<br><b>Alerts not showing on your lock screen?</b> ${a?"In Settings › Notifications › Campa, turn on Allow Notifications and Lock Screen. Check Do Not Disturb is off too.":"In your phone's Settings, set lock screen notifications to Cards, not Icons only."}</div>`};
 function render(){
  const ph=st.phone, isA=ph==="android"||ph==="samsung", browser=isA?(ph==="samsung"?"Samsung Internet":"Chrome"):ph==="chromeIOS"?"Chrome":"Safari", icon=ph==="samsung"?"":isA||ph==="chromeIOS"?CHROME:SAFARI;
  let h="";
