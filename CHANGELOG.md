@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b33, 29 Dec 2026
+
+- WEBSITE/TRIAL: the iPhone steps' bar B (iOS 26, three dots on the right) is redrawn as a loaded page, a light pill with the reload arrow, instead of the loading X on a dark pill (Joseph, 29 Dec 2026).
+
 ## www-b32, 29 Dec 2026
 
 - WEBSITE/TRIAL: the iPhone and iPad steps' help box also says what to do if alerts don't show on the lock screen (Joseph 29 Dec: "iPhone has notification options too"): Settings › Notifications › Campa, Allow Notifications and Lock Screen on, Do Not Disturb off.
