@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b37, 31 Dec 2026
+
+- WEBSITE: Instructions, Change and the other text buttons (Not sure? Show all the steps, Copy the address, See those steps) are always underlined, so it's clear on a phone that they can be tapped (Joseph, 31 Dec 2026).
+
 ## www-b36, 30 Dec 2026
 
 - WEBSITE: Help, "Do I get my money back if I can't make it?" says late drop-outs depend on the game, because the host sets it: either no money back, or the game price back if the spot is filled from the waitlist (Joseph, 30 Dec 2026, to match TRIAL trial-b338).
