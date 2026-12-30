@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b36, 30 Dec 2026
+
+- WEBSITE: Help, "Do I get my money back if I can't make it?" says late drop-outs depend on the game, because the host sets it: either no money back, or the game price back if the spot is filled from the waitlist (Joseph, 30 Dec 2026, to match TRIAL trial-b338).
+
 ## www-b35, 29 Dec 2026
 
 - WEBSITE: a top bar on every page, with the Campa logo on the left and Help and Instructions on the right. The holding page's logo, headline and body text stay centred where they were. New Help page at playcampa.com/help with six common questions that fold open and hello@playcampa.com. Campa's help bot sits above them and shows once it is switched on (Joseph, 29 Dec 2026, option C, BACKLOG 441).
