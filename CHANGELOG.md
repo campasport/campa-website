@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b39, 2 Jan 2027
+
+- WEBSITE: Help, the three suggested questions go away once you ask something, as they were meant to (a style kept them showing).
+
 ## www-b38, 2 Jan 2027
 
 - WEBSITE: Help, the help bot checks each question comes from a person, with Cloudflare's check (most people see nothing; a box shows only when Cloudflare is unsure), so nobody can get round its daily limit with a script. If the check fails, it says why (a VPN, an ad blocker or private browsing) and to email hello@playcampa.com (Joseph, 2 Jan 2027).
