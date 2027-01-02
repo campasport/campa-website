@@ -1,5 +1,9 @@
 # Changelog
 
+## www-b38, 2 Jan 2027
+
+- WEBSITE: Help, the help bot checks each question comes from a person, with Cloudflare's check (most people see nothing; a box shows only when Cloudflare is unsure), so nobody can get round its daily limit with a script. If the check fails, it says why (a VPN, an ad blocker or private browsing) and to email hello@playcampa.com (Joseph, 2 Jan 2027).
+
 ## www-b37, 31 Dec 2026
 
 - WEBSITE: Instructions, Change and the other text buttons (Not sure? Show all the steps, Copy the address, See those steps) are always underlined, so it's clear on a phone that they can be tapped (Joseph, 31 Dec 2026).

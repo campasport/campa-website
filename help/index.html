@@ -57,6 +57,9 @@ h1{font-family:"Mona Sans";font-weight:800;font-stretch:90%;letter-spacing:-.025
 .send{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:var(--g7);display:flex;align-items:center;justify-content:center;flex:none}
 .send svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .send[disabled]{opacity:.35;cursor:default}
+/* Person check (Joseph Spanti, 2 Jan 2027): Cloudflare's box shows here only when it needs a tick. */
+.pc{background:#fff;border:1px solid var(--g1);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pc[hidden]{display:none}.pc b{font-size:16px}.pc p{margin:0 0 4px;font-size:14px;color:var(--t2)}
 .hand{background:#fff;border:1px solid var(--g1);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .hand b{font-size:16px}.hand p{margin:0;font-size:14px;color:var(--t2);line-height:1.45}
 .hand input{height:48px;border-radius:12px;border:1px solid #C5C7C7;padding:0 14px;font-size:16px;width:100%}
@@ -83,6 +86,7 @@ details[open] summary svg{transform:rotate(180deg)}
 <span class="note">Campa's help bot. Not a person.</span>
 <div class="log" id="log" role="log" aria-live="polite"></div>
 <div class="chips" id="chips"></div>
+<div class="pc" id="pc" hidden><b>One quick check</b><p>Tick the box so we know you're a person.</p><div id="pcBox"></div></div>
 <form class="comp" id="comp"><input id="q" maxlength="600" autocomplete="off" enterkeyhint="send" placeholder="Ask a question" aria-label="Ask a question"><button class="send" id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button></form>
 </section>
 <p class="lab">Common questions</p>
@@ -98,6 +102,22 @@ details[open] summary svg{transform:rotate(180deg)}
   var URL_='https://pjpkhjuymcrnnnbaekot.supabase.co/functions/v1/campa-help',KEY='sb_publishable_5BzYJBNTqvcZkTGgl_JmCA_U6_-yOss';
   var $=function(i){return document.getElementById(i)},chat=$('chat'),log=$('log'),chips=$('chips'),q=$('q'),send=$('send');
   var msgs=[],busy=false,lastTopic='other';
+  /* Person check (Joseph Spanti, 2 Jan 2027). Each question carries a fresh Cloudflare Turnstile token, so a script
+     can't get round the daily limit by changing its internet address. Most people see nothing: Cloudflare only shows
+     its box when it's unsure. A token is made ahead, so asking isn't slowed down. The site key is public by design. */
+  var TS='0x4AAAAAAHHRm3Hg3D7CNDUD',tsLoad=null,tsNext=null,tsAt=0,tsId=null;
+  function tsScript(){if(window.turnstile)return Promise.resolve();if(tsLoad)return tsLoad;
+    tsLoad=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;
+      s.onload=function(){ok()};s.onerror=function(){tsLoad=null;no('offline')};document.head.appendChild(s)});return tsLoad}
+  function tsMake(){tsAt=Date.now();tsNext=tsScript().then(function(){return new Promise(function(ok){var pc=$('pc');
+    try{if(tsId!==null)window.turnstile.remove(tsId)}catch(e){}tsId=null;
+    var end=function(t){pc.hidden=true;ok(t||'')};
+    tsId=window.turnstile.render($('pcBox'),{sitekey:TS,appearance:'interaction-only',action:'help',
+      'before-interactive-callback':function(){pc.hidden=false;pc.scrollIntoView({block:'nearest',behavior:'smooth'})},
+      callback:end,'error-callback':function(){end('');return true},'timeout-callback':function(){end('')},'expired-callback':function(){tsNext=null}})})})
+    .catch(function(){return ''});return tsNext}
+  /* A token lasts 5 minutes and works once: use the one made ahead if it's fresh, then start the next. */
+  function check(){var p=(tsNext&&Date.now()-tsAt<240000)?tsNext:tsMake();tsNext=null;return p}
   function call(body){return fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(body)})
     .then(function(r){return r.json().catch(function(){return{}}).then(function(j){j._status=r.status;return j})})}
   function bub(text,cls){var d=document.createElement('div');d.className='bub'+(cls?' '+cls:'');
@@ -107,7 +127,8 @@ details[open] summary svg{transform:rotate(180deg)}
   function lock(on){busy=on;q.disabled=on;send.disabled=on||!q.value.trim()}
   function ask(text){text=text.trim();if(!text||busy)return;chips.hidden=true;q.value='';
     bub(text,'me');msgs.push({role:'user',content:text});lock(true);var w=waiting();
-    call({action:'ask',messages:msgs}).then(function(a){w.remove();
+    check().then(function(t){return call({action:'ask',messages:msgs,check:t})}).then(function(a){w.remove();tsMake();
+      if(a._status===403&&a.error==='check'){bub("We couldn't check you're a person. This can happen with a VPN, an ad blocker or private browsing. Turn it off and try again, or email hello@playcampa.com.");msgs.pop();return}
       if(a._status===429){bub("That's as many questions as I can take from you today. For anything else, email hello@playcampa.com.");msgs.pop();return}
       if(!a.reply){bub("I couldn't get an answer just then. Try again, or email hello@playcampa.com.");msgs.pop();return}
       bub(a.reply);msgs.push({role:'assistant',content:a.reply});lastTopic=a.topic||'other';if(a.handoff)hand()})
@@ -124,7 +145,7 @@ details[open] summary svg{transform:rotate(180deg)}
         err.textContent=r._status===429?"That's as many as can be sent today. Email hello@playcampa.com instead.":"That didn't send. Try again, or email hello@playcampa.com.";err.hidden=false;go.textContent='Send to Campa';go.disabled=false})
       .catch(function(){err.textContent="That didn't send. Check your internet and try again.";err.hidden=false;go.textContent='Send to Campa';go.disabled=false})};
     log.appendChild(f);f.scrollIntoView({block:'nearest',behavior:'smooth'})}
-  function start(){chat.hidden=false;$('sub').textContent='Ask a question, or pick one below.';
+  function start(){chat.hidden=false;tsMake();$('sub').textContent='Ask a question, or pick one below.';
     bub("Hi. Ask me anything about how Campa works, or about signing in. If I can't answer, I'll pass it to Joseph at Campa.");
     ['How do I pay by bank transfer?',"I'm not getting alerts",'How are courts sorted?'].forEach(function(t){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=function(){ask(t)};chips.appendChild(b)});
     q.oninput=function(){send.disabled=busy||!q.value.trim()};$('comp').onsubmit=function(e){e.preventDefault();ask(q.value)}}
